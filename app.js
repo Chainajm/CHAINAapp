@@ -19,8 +19,9 @@ const categories = [
   { name: "Home", emoji: "🧺", bg: "#e8e8f0" },
   { name: "All goods", emoji: "✳", bg: "#e2ede7" }
 ];
-const tabs = ["home", "explore", "cart", "profile"];
-const formatPrice = amount => `GH₵ ${amount.toFixed(2)}`;
+const tabs = ["home", "explore", "cart","payement"C&Bmeet" "profile"];
+const const formatPrice = amount =>
+  `TSh ${Math.round(amount).toLocaleString("en-TZ")}`;
 const loadStored = (key, fallback) => {
   const value = localStorage.getItem(key);
   if (!value) return fallback;
