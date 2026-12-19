@@ -3,129 +3,97 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#f5f7f2">
-    <meta name="description" content="Shop quality goods from CHAINA GROUP CO. LTD.">
-    <title>CHAINAonline Market service</title>
+    <meta name="theme-color" content="#0b1711">
+    <meta name="description" content="Follow the Chaina Premier League, fixtures, standings and teams.">
+    <title>Chaina Premier League</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="CHAINA Market home" data-tab-link="home">
-          <span class="brand-mark">C</span>
-          <span><strong>CHAINA</strong><small>GROUP CO. LTD.</small></span>
-        </a>
-        <button class="icon-button location-button" type="button" aria-label="Delivery location">
-          <span class="pin-icon">⌖</span>
-          <span class="location-copy"><small>SHOPPING IN</small><strong>Accra, Ghana</strong></span>
-          <span class="chevron">⌄</span>
+        <button class="brand" type="button" data-tab-link="home" aria-label="Chaina Premier League home">
+          <span class="brand-mark"><span>CP</span></span>
+          <span class="brand-copy"><strong>CHAINA</strong><small>PREMIER LEAGUE</small></span>
+        </button>
+        <button class="profile-button" type="button" data-tab="teams" aria-label="Open teams">
+          <span id="profile-initial">F</span>
         </button>
       </header>
 
       <main>
         <section class="view active" id="home-view" aria-labelledby="home-title">
-          <div class="greeting">
-            <div>
-              <p class="eyebrow">GOOD MORNING <span aria-hidden="true">☀</span></p>
-              <h1 id="home-title">What are you<br>looking for?</h1>
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">2026/27 SEASON</p>
+              <h1 id="home-title">Matchday<br><span>12</span></h1>
+              <p>Saturday · 19 December</p>
             </div>
-            <div class="sun-art" aria-hidden="true"><span>✦</span><i>✳</i><b>✧</b></div>
+            <div class="hero-ball" aria-hidden="true">◉</div>
           </div>
-          <label class="search-box">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="search-input" type="search" placeholder="Search fresh goods, essentials..." autocomplete="off">
-            <button type="button" class="filter-button" aria-label="Browse categories" data-tab-link="explore">☷</button>
-          </label>
-
-          <article class="promo-card">
-            <div class="promo-content">
-              <span class="pill">FRESH PICKS</span>
-              <h2>Good food.<br>Good living.</h2>
-              <p>Everyday essentials, thoughtfully sourced.</p>
-              <button class="light-button" type="button" data-tab-link="explore">Explore now <span>→</span></button>
-            </div>
-            <div class="promo-orbit" aria-hidden="true">
-              <span class="fruit fruit-one">🥑</span>
-              <span class="fruit fruit-two">🍊</span>
-              <span class="fruit fruit-three">🥬</span>
-              <span class="orbit-spark">✦</span>
-            </div>
-          </article>
-
-          <section class="section-block" aria-labelledby="category-title">
-            <div class="section-heading">
-              <div><p class="eyebrow">BROWSE BY</p><h2 id="category-title">Categories</h2></div>
-              <button class="text-button" type="button" data-tab-link="explore">See all <span>→</span></button>
-            </div>
-            <div class="category-row" id="category-row"></div>
+          <section class="featured-match" aria-label="Featured match">
+            <div class="match-meta"><span>LIVE AT 17:00</span><button type="button" class="favorite-button" data-favorite="accra" aria-label="Favorite this match">♡</button></div>
+            <div class="featured-teams" id="featured-teams"></div>
           </section>
 
-          <section class="section-block popular-block" aria-labelledby="popular-title">
+          <section class="section-block" aria-labelledby="fixtures-title">
             <div class="section-heading">
-              <div><p class="eyebrow">HANDPICKED FOR YOU</p><h2 id="popular-title">Popular today</h2></div>
-              <button class="text-button" type="button" data-tab-link="explore">View all <span>→</span></button>
+              <div><p class="eyebrow">MATCHDAY 12</p><h2 id="fixtures-title">Next fixtures</h2></div>
+              <button class="text-button" type="button" data-tab-link="fixtures">View all <span>→</span></button>
             </div>
-            <div class="product-grid" id="home-products"></div>
+            <div class="fixture-list" id="home-fixtures"></div>
+          </section>
+
+          <section class="section-block" aria-labelledby="table-title">
+            <div class="section-heading">
+              <div><p class="eyebrow">LATEST</p><h2 id="table-title">League table</h2></div>
+              <button class="text-button" type="button" data-tab-link="table">Full table <span>→</span></button>
+            </div>
+            <div class="table-card" id="home-table"></div>
           </section>
         </section>
 
-        <section class="view" id="explore-view" aria-labelledby="explore-title">
+        <section class="view" id="fixtures-view" aria-labelledby="fixtures-title-page">
           <div class="page-heading">
-            <p class="eyebrow">THE GOOD STUFF</p>
-            <h1 id="explore-title">Explore</h1>
-            <p>Thoughtful finds for your everyday.</p>
+            <p class="eyebrow">CHAINA PREMIER LEAGUE</p>
+            <h1 id="fixtures-title-page">Fixtures<span class="title-dot">.</span></h1>
+            <p>Upcoming matches and recent results.</p>
+          </div>
+          <div class="filter-chips" id="fixture-filter">
+            <button type="button" class="chip active" data-fixture-filter="all">All</button>
+            <button type="button" class="chip" data-fixture-filter="upcoming">Upcoming</button>
+            <button type="button" class="chip" data-fixture-filter="results">Results</button>
+          </div>
+          <div class="fixture-list page-fixtures" id="fixtures-list"></div>
+        </section>
+
+        <section class="view" id="table-view" aria-labelledby="table-title-page">
+          <div class="page-heading">
+            <p class="eyebrow">2026/27 SEASON</p>
+            <h1 id="table-title-page">Standings<span class="title-dot">.</span></h1>
+            <p>Updated after Matchday 11.</p>
+          </div>
+          <div class="table-card full-table" id="full-table"></div>
+        </section>
+
+        <section class="view" id="teams-view" aria-labelledby="teams-title">
+          <div class="page-heading">
+            <p class="eyebrow">THE LEAGUE</p>
+            <h1 id="teams-title">Teams<span class="title-dot">.</span></h1>
+            <p>Select a club to follow its form.</p>
           </div>
           <label class="search-box">
             <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="explore-search-input" type="search" placeholder="Find something good..." autocomplete="off">
+            <input id="team-search" type="search" placeholder="Search clubs..." autocomplete="off">
           </label>
-          <div class="filter-chips" id="filter-chips"></div>
-          <div class="results-line" id="results-line"></div>
-          <div class="product-grid explore-grid" id="explore-products"></div>
-        </section>
-
-        <section class="view" id="cart-view" aria-labelledby="cart-title">
-          <div class="page-heading">
-            <p class="eyebrow">YOUR GOOD FINDS</p>
-            <h1 id="cart-title">Your basket<span class="title-dot">.</span></h1>
-            <p>Your selected items are saved on this device.</p>
-          </div>
-          <div id="cart-content"></div>
-        </section>
-
-        <section class="view" id="profile-view" aria-labelledby="profile-title">
-          <div class="page-heading">
-            <p class="eyebrow">NICE TO SEE YOU</p>
-            <h1 id="profile-title">Your profile<span class="title-dot">.</span></h1>
-            <p>Your details stay private on this device.</p>
-          </div>
-          <div class="profile-card">
-            <div class="profile-avatar" id="profile-avatar">G</div>
-            <div><strong id="profile-name-display">Guest shopper</strong><small>CHAINA Market member</small></div>
-            <span class="profile-spark" aria-hidden="true">✦</span>
-          </div>
-          <form id="profile-form" class="profile-form">
-            <label for="profile-name">Your name</label>
-            <input id="profile-name" name="name" type="text" placeholder="How should we call you?" maxlength="60">
-            <label for="profile-phone">Phone number</label>
-            <input id="profile-phone" name="phone" type="tel" placeholder="+233 00 000 0000" maxlength="24">
-            <label for="profile-email">Email address</label>
-            <input id="profile-email" name="email" type="email" placeholder="you@example.com" maxlength="100">
-            <button class="primary-button save-profile" type="submit">Save my details <span>→</span></button>
-            <p class="privacy-note"><span>◈</span> Your profile is stored locally on this device.</p>
-          </form>
-          <div class="about-card">
-            <span class="about-mark">C</span>
-            <div><strong>Made for everyday living.</strong><p>A marketplace prototype by CHAINA GROUP CO. LTD.</p></div>
-          </div>
+          <div class="team-grid" id="team-grid"></div>
         </section>
       </main>
 
       <nav class="bottom-nav" aria-label="Main navigation">
         <button class="nav-item active" type="button" data-tab="home"><span class="nav-icon">⌂</span><span>Home</span></button>
-        <button class="nav-item" type="button" data-tab="explore"><span class="nav-icon">⌕</span><span>Explore</span></button>
-        <button class="nav-item" type="button" data-tab="cart"><span class="nav-icon">♧<i id="cart-count" class="cart-count hidden">0</i></span><span>Basket</span></button>
-        <button class="nav-item" type="button" data-tab="profile"><span class="nav-icon">◉</span><span>Profile</span></button>
+        <button class="nav-item" type="button" data-tab="fixtures"><span class="nav-icon">◷</span><span>Fixtures</span></button>
+        <button class="nav-item" type="button" data-tab="table"><span class="nav-icon">≡</span><span>Table</span></button>
+        <button class="nav-item" type="button" data-tab="teams"><span class="nav-icon">◎</span><span>Teams</span></button>
       </nav>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
