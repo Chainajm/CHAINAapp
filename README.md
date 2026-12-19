@@ -1,4 +1,4 @@
-# CHAINA Market
+# CHAINAapp
 
 Prototype mobile marketplace for CHAINA GROUP CO. LTD. This first build stores profile and basket data locally on the device. It does not yet include a shared backend, real orders, payment gateway, or delivery integration.
 
