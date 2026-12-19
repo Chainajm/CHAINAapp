@@ -1,62 +1,52 @@
-const products = [
-  { id: "avocado", name: "Ripe avocados", category: "Fresh produce", categoryKey: "Produce", unit: "Pack of 3", price: 18, emoji: "🥑", bg: "#e9f0df", badge: "FRESH PICK" },
-  { id: "tomatoes", name: "Garden tomatoes", category: "Fresh produce", categoryKey: "Produce", unit: "1 kg basket", price: 22, emoji: "🍅", bg: "#f8e6db", badge: "" },
-  { id: "plantain", name: "Sweet plantain", category: "Fresh produce", categoryKey: "Produce", unit: "Bunch", price: 16, emoji: "🍌", bg: "#f5efd8", badge: "LOCAL" },
-  { id: "greens", name: "Garden greens", category: "Fresh produce", categoryKey: "Produce", unit: "Fresh bundle", price: 12, emoji: "🥬", bg: "#e2efde", badge: "" },
-  { id: "rice", name: "Premium jasmine rice", category: "Pantry staples", categoryKey: "Pantry", unit: "2 kg bag", price: 48, emoji: "🍚", bg: "#f2eee4", badge: "POPULAR" },
-  { id: "oil", name: "Pure cooking oil", category: "Pantry staples", categoryKey: "Pantry", unit: "1 litre bottle", price: 35, emoji: "🫒", bg: "#edf0d8", badge: "" },
-  { id: "beans", name: "Hearty red beans", category: "Pantry staples", categoryKey: "Pantry", unit: "1 kg bag", price: 25, emoji: "🫘", bg: "#f1e4dc", badge: "" },
-  { id: "honey", name: "Wildflower honey", category: "Pantry staples", categoryKey: "Pantry", unit: "350 g jar", price: 42, emoji: "🍯", bg: "#f5ead1", badge: "LOCAL" },
-  { id: "soap", name: "Gentle hand soap", category: "Home essentials", categoryKey: "Home", unit: "500 ml bottle", price: 24, emoji: "🧴", bg: "#e4edf0", badge: "" },
-  { id: "towel", name: "Soft cotton towels", category: "Home essentials", categoryKey: "Home", unit: "Set of 2", price: 55, emoji: "🧺", bg: "#e8e7f0", badge: "" },
-  { id: "citrus", name: "Sweet oranges", category: "Fresh produce", categoryKey: "Produce", unit: "1 kg net", price: 20, emoji: "🍊", bg: "#faebd9", badge: "" },
-  { id: "mango", name: "Golden mangoes", category: "Fresh produce", categoryKey: "Produce", unit: "Pack of 4", price: 28, emoji: "🥭", bg: "#f5ead3", badge: "IN SEASON" }
+const teams = [
+  { id: "accra", name: "Accra United", short: "ACC", city: "Accra", played: 11, won: 8, drawn: 2, lost: 1, for: 24, against: 8, points: 26, form: "WWWDW", crest: "#176b44", ink: "#f1dfa2" },
+  { id: "kumasi", name: "Kumasi Stars", short: "KUM", city: "Kumasi", played: 11, won: 7, drawn: 3, lost: 1, for: 21, against: 9, points: 24, form: "WWDWW", crest: "#b93b35", ink: "#fff2dc" },
+  { id: "coast", name: "Coastline FC", short: "COA", city: "Takoradi", played: 11, won: 7, drawn: 2, lost: 2, for: 19, against: 10, points: 23, form: "WDWLW", crest: "#2d77a7", ink: "#fff" },
+  { id: "volta", name: "Volta Rangers", short: "VOL", city: "Ho", played: 11, won: 6, drawn: 3, lost: 2, for: 18, against: 11, points: 21, form: "DWWLW", crest: "#d89b32", ink: "#18331f" },
+  { id: "tema", name: "Tema Athletic", short: "TEM", city: "Tema", played: 11, won: 5, drawn: 4, lost: 2, for: 16, against: 12, points: 19, form: "LWDDW", crest: "#6d4ca0", ink: "#fff" },
+  { id: "capital", name: "Capital City", short: "CAP", city: "Koforidua", played: 11, won: 5, drawn: 2, lost: 4, for: 15, against: 14, points: 17, form: "WLLWD", crest: "#1f2f68", ink: "#fff" },
+  { id: "savanna", name: "Savanna Lions", short: "SAV", city: "Tamale", played: 11, won: 4, drawn: 4, lost: 3, for: 13, against: 12, points: 16, form: "DWLWD", crest: "#d69d27", ink: "#27351d" },
+  { id: "pra", name: "Pra River FC", short: "PRA", city: "Cape Coast", played: 11, won: 4, drawn: 2, lost: 5, for: 12, against: 16, points: 14, form: "LWDLL", crest: "#15858a", ink: "#fff" },
+  { id: "eastern", name: "Eastern Grove", short: "EAS", city: "Aburi", played: 11, won: 3, drawn: 3, lost: 5, for: 11, against: 17, points: 12, form: "LDLDW", crest: "#4d7837", ink: "#fff" },
+  { id: "north", name: "North Academy", short: "NOR", city: "Bolgatanga", played: 11, won: 2, drawn: 4, lost: 5, for: 10, against: 18, points: 10, form: "DLLDW", crest: "#8a5b37", ink: "#fff" }
 ];
 
-const categories = [
-  { name: "Produce", emoji: "🥑", bg: "#e7efdc" },
-  { name: "Pantry", emoji: "🌾", bg: "#f2eddf" },
-  { name: "Home", emoji: "🧺", bg: "#e8e8f0" },
-  { name: "All goods", emoji: "✳", bg: "#e2ede7" }
+const fixtures = [
+  { id: "m1", home: "accra", away: "coast", status: "upcoming", date: "19 Dec", time: "17:00" },
+  { id: "m2", home: "kumasi", away: "tema", status: "upcoming", date: "19 Dec", time: "19:30" },
+  { id: "m3", home: "volta", away: "capital", status: "upcoming", date: "20 Dec", time: "15:00" },
+  { id: "m4", home: "savanna", away: "pra", status: "upcoming", date: "20 Dec", time: "17:30" },
+  { id: "m5", home: "accra", away: "kumasi", status: "result", date: "13 Dec", homeScore: 2, awayScore: 1 },
+  { id: "m6", home: "coast", away: "volta", status: "result", date: "13 Dec", homeScore: 1, awayScore: 1 },
+  { id: "m7", home: "tema", away: "savanna", status: "result", date: "12 Dec", homeScore: 3, awayScore: 0 }
 ];
-const tabs = ["home", "explore", "cart","payement"C&Bmeet" "profile"];
-const const formatPrice = amount =>
-  `TSh ${Math.round(amount).toLocaleString("en-TZ")}`;
-const loadStored = (key, fallback) => {
-  const value = localStorage.getItem(key);
-  if (!value) return fallback;
-  try {
-    return JSON.parse(value);
-  } catch (error) {
-    console.error(`Unable to parse saved ${key} data`, error);
-    return fallback;
-  }
-};
-const storedCart = loadStored("chaina-cart", {});
-let cart = storedCart && typeof storedCart === "object" && !Array.isArray(storedCart)
-  ? Object.fromEntries(Object.entries(storedCart).filter(([id, quantity]) =>
-    products.some(product => product.id === id) && Number.isInteger(quantity) && quantity > 0))
-  : {};
-const storedProfile = loadStored("chaina-profile", {});
-let profile = {
-  name: typeof storedProfile?.name === "string" ? storedProfile.name : "",
-  phone: typeof storedProfile?.phone === "string" ? storedProfile.phone : "",
-  email: typeof storedProfile?.email === "string" ? storedProfile.email : ""
-};
-let selectedCategory = "All";
+
+const tabs = ["home", "fixtures", "table", "teams"];
+let fixtureFilter = "all";
 let toastTimer;
 
-const saveCart = () => localStorage.setItem("chaina-cart", JSON.stringify(cart));
-const saveProfile = () => localStorage.setItem("chaina-profile", JSON.stringify(profile));
-const getProduct = id => products.find(product => product.id === id);
-const cartQuantity = () => Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
+const getTeam = id => teams.find(team => team.id === id);
+
+function loadFavorites() {
+  try {
+    return JSON.parse(localStorage.getItem("chaina-league-favorites") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+let favorites = loadFavorites();
+
+function crest(team) {
+  return `<span class="team-crest" style="--crest:${team.crest};--crest-ink:${team.ink}" aria-label="${team.name} crest">${team.short}</span>`;
+}
 
 function showToast(message) {
   const toast = document.querySelector("#toast");
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 2100);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
 }
 
 function setTab(tab) {
@@ -64,108 +54,78 @@ function setTab(tab) {
   document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === `${tab}-view`));
   document.querySelectorAll(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.tab === tab));
   window.scrollTo({ top: 0, behavior: "smooth" });
-  if (tab === "cart") renderCart();
 }
 
-function renderCategories() {
-  document.querySelector("#category-row").innerHTML = categories.map(category => `
-    <button class="category-item" type="button" data-category="${category.name === "All goods" ? "All" : category.name}">
-      <span class="category-art" style="--cat-bg:${category.bg}">${category.emoji}</span>
-      <span>${category.name}</span>
-    </button>`).join("");
-  document.querySelector("#filter-chips").innerHTML = ["All", "Produce", "Pantry", "Home"].map(category => `
-    <button type="button" class="chip${category === selectedCategory ? " active" : ""}" data-filter-category="${category}">${category}</button>`).join("");
+function renderFeaturedMatch() {
+  const home = getTeam("accra");
+  const away = getTeam("coast");
+  document.querySelector("#featured-teams").innerHTML = `
+    <div class="featured-team">${crest(home)}<strong>${home.name}</strong></div>
+    <div class="match-time"><strong>17:00</strong><small>Accra Arena</small></div>
+    <div class="featured-team">${crest(away)}<strong>${away.name}</strong></div>`;
+  const button = document.querySelector("[data-favorite]");
+  const active = favorites.includes("accra");
+  button.classList.toggle("active", active);
+  button.textContent = active ? "♥" : "♡";
 }
 
-function productCard(product) {
-  return `<article class="product-card">
-    <div class="product-art" style="--product-bg:${product.bg}">
-      ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
-      <span aria-hidden="true">${product.emoji}</span>
-    </div>
-    <div class="product-info">
-      <p class="product-category">${product.category}</p>
-      <h3 class="product-name">${product.name}</h3>
-      <p class="product-unit">${product.unit}</p>
-      <div class="product-footer"><strong class="product-price">${formatPrice(product.price)}</strong>
-        <button type="button" class="add-button" data-add="${product.id}" aria-label="Add ${product.name} to basket">+</button>
-      </div>
-    </div>
+function fixtureRow(fixture) {
+  const home = getTeam(fixture.home);
+  const away = getTeam(fixture.away);
+  const isResult = fixture.status === "result";
+  return `<article class="fixture-row">
+    <time class="fixture-time">${isResult ? fixture.date : fixture.time}<br>${isResult ? "FT" : fixture.date}</time>
+    <div class="fixture-team">${crest(home)}<span>${home.name}</span></div>
+    <div class="fixture-score">${isResult ? `<strong>${fixture.homeScore} - ${fixture.awayScore}</strong>` : `<strong>VS</strong>`}<small>${isResult ? "FT" : "LIVE"}</small></div>
+    <div class="fixture-team">${crest(away)}<span>${away.name}</span></div>
   </article>`;
 }
 
-function renderHomeProducts() {
-  document.querySelector("#home-products").innerHTML = products.slice(0, 4).map(productCard).join("");
+function renderFixtures() {
+  const shown = fixtureFilter === "all"
+    ? fixtures.slice(0, 6)
+    : fixtures.filter(fixture => fixtureFilter === "results" ? fixture.status === "result" : fixture.status === "upcoming");
+  document.querySelector("#fixtures-list").innerHTML = shown.map(fixtureRow).join("");
+  document.querySelector("#home-fixtures").innerHTML = fixtures.filter(fixture => fixture.status === "upcoming").slice(0, 3).map(fixtureRow).join("");
 }
 
-function renderExplore() {
-  const query = document.querySelector("#explore-search-input").value.trim().toLowerCase();
-  const filtered = products.filter(product => {
-    const matchesCategory = selectedCategory === "All" || product.categoryKey === selectedCategory;
-    const matchesQuery = !query || `${product.name} ${product.category} ${product.unit}`.toLowerCase().includes(query);
-    return matchesCategory && matchesQuery;
-  });
-  document.querySelector("#results-line").textContent = `${filtered.length} ${filtered.length === 1 ? "good find" : "good finds"}`;
-  document.querySelector("#explore-products").innerHTML = filtered.length
-    ? filtered.map(productCard).join("")
-    : `<div class="empty-state empty-products"><span class="empty-art">🔎</span><h2>No matches just yet</h2><p>Try a different search or browse all of our good finds.</p></div>`;
+function tableRow(team, position, full = false) {
+  return `<div class="table-row">
+    <span class="table-position">${position}</span>
+    <div class="table-team">${crest(team)}<span>${team.name}</span></div>
+    <span class="table-stat">${team.played}</span>
+    ${full ? `<span class="table-stat">${team.won}</span>` : ""}
+    ${full ? `<span class="table-stat">${team.drawn}</span>` : `<span class="table-stat">${team.won}</span>`}
+    ${full ? `<span class="table-stat">${team.lost}</span>` : `<span class="table-stat">${team.lost}</span>`}
+    ${full ? `<span class="table-stat">${team.for - team.against}</span>` : ""}
+    <span class="table-stat points">${team.points}</span>
+  </div>`;
 }
 
-function renderCart() {
-  const entries = Object.entries(cart).filter(([id, quantity]) => getProduct(id) && Number.isInteger(quantity) && quantity > 0);
-  cart = Object.fromEntries(entries);
-  saveCart();
-  const content = document.querySelector("#cart-content");
-  if (entries.length === 0) {
-    content.innerHTML = `<div class="empty-state"><span class="empty-art">🧺</span><h2>Your basket is taking a breather</h2><p>Find something lovely for your everyday and add it here.</p><button class="primary-button empty-action" type="button" data-tab-link="explore">Explore the market <span>→</span></button></div>`;
-    renderCartCount();
-    return;
-  }
-  const subtotal = entries.reduce((sum, [id, quantity]) => sum + getProduct(id).price * quantity, 0);
-  content.innerHTML = `
-    <div class="cart-list">${entries.map(([id, quantity]) => {
-      const product = getProduct(id);
-      return `<article class="cart-row">
-        <div class="cart-art" style="--product-bg:${product.bg}" aria-hidden="true">${product.emoji}</div>
-        <div class="cart-detail"><strong>${product.name}</strong><small>${product.unit}</small><div class="cart-line-price">${formatPrice(product.price * quantity)}</div></div>
-        <div class="quantity-control" aria-label="${product.name} quantity">
-          <button type="button" data-quantity="${id}" data-delta="-1" aria-label="Remove one ${product.name}">−</button>
-          <span>${quantity}</span>
-          <button type="button" data-quantity="${id}" data-delta="1" aria-label="Add one ${product.name}">+</button>
-        </div>
-      </article>`;
-    }).join("")}</div>
-    <div class="cart-summary">
-      <div class="summary-line"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
-      <div class="summary-line"><span>Delivery</span><span>Not available yet</span></div>
-      <div class="summary-line total"><span>Estimated total</span><strong>${formatPrice(subtotal)}</strong></div>
-      <button type="button" class="primary-button" data-checkout>Continue <span>→</span></button>
-      <p class="checkout-note">This prototype does not place real orders or process payments.</p>
-    </div>`;
-  renderCartCount();
+function renderTables() {
+  const home = teams.slice(0, 5);
+  document.querySelector("#home-table").innerHTML = `
+    <div class="table-row table-head"><span>Pos</span><span>Club</span><span>P</span><span>W</span><span>GD</span><span>Pts</span></div>
+    ${home.map((team, index) => `<div class="table-row">
+      <span class="table-position">${index + 1}</span>
+      <div class="table-team">${crest(team)}<span>${team.name}</span></div>
+      <span class="table-stat">${team.played}</span>
+      <span class="table-stat">${team.won}</span>
+      <span class="table-stat">${team.for - team.against}</span>
+      <span class="table-stat points">${team.points}</span>
+    </div>`).join("")}`;
+
+  document.querySelector("#full-table").innerHTML = `
+    <div class="table-row table-head"><span>Pos</span><span>Club</span><span>P</span><span>W</span><span>D</span><span>L</span><span>GD</span><span>Pts</span></div>
+    ${teams.map((team, index) => tableRow(team, index + 1, true)).join("")}`;
 }
 
-function renderCartCount() {
-  const count = cartQuantity();
-  const badge = document.querySelector("#cart-count");
-  badge.textContent = count > 99 ? "99+" : String(count);
-  badge.classList.toggle("hidden", count === 0);
-}
-
-function renderProfile() {
-  document.querySelector("#profile-name").value = profile.name || "";
-  document.querySelector("#profile-phone").value = profile.phone || "";
-  document.querySelector("#profile-email").value = profile.email || "";
-  const displayName = profile.name?.trim() || "Guest shopper";
-  document.querySelector("#profile-name-display").textContent = displayName;
-  document.querySelector("#profile-avatar").textContent = displayName === "Guest shopper" ? "G" : displayName.charAt(0).toUpperCase();
-}
-
-function addToCart(id) {
-  cart[id] = (cart[id] || 0) + 1;
-  saveCart();
-  renderCartCount();
-  showToast(`${getProduct(id).name} added to your basket`);
+function renderTeams(query = "") {
+  const normalized = query.trim().toLowerCase();
+  const shown = teams.filter(team => `${team.name} ${team.city}`.toLowerCase().includes(normalized));
+  document.querySelector("#team-grid").innerHTML = shown.length
+    ? shown.map(team => `<article class="team-card">${crest(team)}<div class="team-card-info"><strong>${team.name}</strong><small>${team.city} · ${team.form}</small></div></article>`).join("")
+    : `<div class="empty-state"><h2>No club found</h2><p>Try another club name or city.</p></div>`;
 }
 
 document.addEventListener("click", event => {
@@ -174,62 +134,33 @@ document.addEventListener("click", event => {
     setTab(tabButton.dataset.tab || tabButton.dataset.tabLink);
     return;
   }
-  const categoryButton = event.target.closest("[data-category]");
-  if (categoryButton) {
-    selectedCategory = categoryButton.dataset.category;
-    renderCategories();
-    renderExplore();
-    setTab("explore");
-    return;
-  }
-  const filterButton = event.target.closest("[data-filter-category]");
+
+  const filterButton = event.target.closest("[data-fixture-filter]");
   if (filterButton) {
-    selectedCategory = filterButton.dataset.filterCategory;
-    renderCategories();
-    renderExplore();
+    fixtureFilter = filterButton.dataset.fixtureFilter;
+    document.querySelectorAll("[data-fixture-filter]").forEach(button => button.classList.toggle("active", button === filterButton));
+    renderFixtures();
     return;
   }
-  const addButton = event.target.closest("[data-add]");
-  if (addButton) {
-    addToCart(addButton.dataset.add);
-    return;
-  }
-  const quantityButton = event.target.closest("[data-quantity]");
-  if (quantityButton) {
-    const id = quantityButton.dataset.quantity;
-    cart[id] = (cart[id] || 0) + Number(quantityButton.dataset.delta);
-    if (cart[id] <= 0) delete cart[id];
-    saveCart();
-    renderCart();
-    return;
-  }
-  if (event.target.closest("[data-checkout]")) {
-    showToast("Real checkout is not available in this prototype");
+
+  const favoriteButton = event.target.closest("[data-favorite]");
+  if (favoriteButton) {
+    const teamId = favoriteButton.dataset.favorite;
+    if (favorites.includes(teamId)) {
+      favorites = favorites.filter(id => id !== teamId);
+      showToast("Match removed from favorites");
+    } else {
+      favorites.push(teamId);
+      showToast("Match added to favorites");
+    }
+    localStorage.setItem("chaina-league-favorites", JSON.stringify(favorites));
+    renderFeaturedMatch();
   }
 });
 
-document.querySelector("#search-input").addEventListener("input", event => {
-  document.querySelector("#explore-search-input").value = event.target.value;
-  selectedCategory = "All";
-  renderCategories();
-  renderExplore();
-  setTab("explore");
-});
-document.querySelector("#explore-search-input").addEventListener("input", renderExplore);
-document.querySelector("#profile-form").addEventListener("submit", event => {
-  event.preventDefault();
-  profile = {
-    name: document.querySelector("#profile-name").value.trim(),
-    phone: document.querySelector("#profile-phone").value.trim(),
-    email: document.querySelector("#profile-email").value.trim()
-  };
-  saveProfile();
-  renderProfile();
-  showToast("Your details have been saved on this device");
-});
+document.querySelector("#team-search").addEventListener("input", event => renderTeams(event.target.value));
 
-renderCategories();
-renderHomeProducts();
-renderExplore();
-renderCartCount();
-renderProfile();
+renderFeaturedMatch();
+renderFixtures();
+renderTables();
+renderTeams();

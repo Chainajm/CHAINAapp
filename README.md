@@ -1,6 +1,6 @@
 # CHAINAapp
 
-Prototype mobile marketplace for CHAINA GROUP CO. LTD. This first build stores profile and basket data locally on the device. It does not yet include a shared backend, real orders, payment gateway, or delivery integration.
+Mobile prototype for the Chaina Premier League. The app includes a matchday overview, fixtures and results, league standings, club search, and locally saved match favorites.
 
 ## Build the Android debug APK
 
